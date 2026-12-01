@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/recarga_luz.gd" id="1_rec"]
+[ext_resource type="Script" path="res://scripts/modelo_glb.gd" id="2_mod"]
+[ext_resource type="PackedScene" path="res://assets/modelos/personaje.glb" id="3_per"]
+
+[sub_resource type="SphereShape3D" id="Esfera"]
+radius = 0.7
+
+[sub_resource type="StandardMaterial3D" id="MatChispa"]
+shading_mode = 0
+blend_mode = 1
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Chispa"]
+material = SubResource("MatChispa")
+size = Vector2(0.08, 0.08)
+
+[sub_resource type="Gradient" id="Rampa"]
+colors = PackedColorArray(0.6, 0.85, 1, 1, 0.8, 0.5, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="MatBrillo"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.55, 0.85, 1, 1)
+
+[node name="Mariposa" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_rec")
+energia = 100.0
+puntos = 500
+aura = 8.0
+radio = 2.6
+sonido = "mariposa"
+amplitud = Vector2(0.6, 0.35)
+frecuencia = 0.9
+
+[node name="Forma" type="CollisionShape3D" parent="."]
+shape = SubResource("Esfera")
+
+[node name="Cuerpo" type="Node3D" parent="."]
+
+[node name="Modelo" type="Node3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 0.4226, -0.9063, 0, 0.9063, 0.4226, 0, 0, 0)
+script = ExtResource("2_mod")
+escena = ExtResource("3_per")
+nodos = PackedStringArray("mariposa")
+resetear_transform = true
+centro = Vector3(0.02, 0.06, -0.02)
+altura_origen = 0.74
+altura = 0.85
+materiales = {
+"brillo_mariposa": SubResource("MatBrillo")
+}
+giro_y = 0.0
+animacion = "mariposaAction"
+quitar_pistas = PackedStringArray("Caminar/esqueleto/Skeleton3D")
+quitar_movimiento = PackedStringArray("mariposa")
+
+[node name="Brillo" type="OmniLight3D" parent="."]
+light_color = Color(0.6, 0.8, 1, 1)
+light_energy = 2.0
+omni_range = 3.5
+
+[node name="Polvo" type="CPUParticles3D" parent="."]
+amount = 24
+lifetime = 1.2
+mesh = SubResource("Chispa")
+local_coords = false
+emission_shape = 1
+emission_sphere_radius = 0.3
+gravity = Vector3(0, -0.4, 0)
+initial_velocity_max = 0.2
+color_ramp = SubResource("Rampa")

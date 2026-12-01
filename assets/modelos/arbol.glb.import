@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dn8y0ng33k0h8"
-path="res://.godot/imported/Zorro.glb-4073c047edc293cd3efcd1e46a496900.scn"
+uid="uid://cpldybnd3tyrj"
+path="res://.godot/imported/arbol.glb-383001d92f32ff14bfb2337fa3bee952.scn"
 
 [deps]
 
-source_file="res://Zorro.glb"
-dest_files=["res://.godot/imported/Zorro.glb-4073c047edc293cd3efcd1e46a496900.scn"]
+source_file="res://assets/modelos/arbol.glb"
+dest_files=["res://.godot/imported/arbol.glb-383001d92f32ff14bfb2337fa3bee952.scn"]
 
 [params]
 

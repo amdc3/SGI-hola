@@ -1,0 +1,44 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bhhkbk4is8f01"
+path.s3tc="res://.godot/imported/personaje_rough_linen_nor_gl_1k.png-6f197c3f9c855995c9ab177cadbd6630.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "b5e2b0514f91608f2b7c9c071f13c25c"
+}
+
+[deps]
+
+source_file="res://assets/modelos/personaje_rough_linen_nor_gl_1k.png"
+dest_files=["res://.godot/imported/personaje_rough_linen_nor_gl_1k.png-6f197c3f9c855995c9ab177cadbd6630.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=1
+roughness/src_normal="res://assets/modelos/personaje_rough_linen_nor_gl_1k.png"
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=1024
+detect_3d/compress_to=0

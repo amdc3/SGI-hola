@@ -1,0 +1,247 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="FondoPanel"]
+bg_color = Color(0.03, 0.04, 0.1, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.6, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 40.0
+content_margin_top = 28.0
+content_margin_right = 40.0
+content_margin_bottom = 28.0
+
+[sub_resource type="StyleBoxFlat" id="FondoBarra"]
+bg_color = Color(0.05, 0.05, 0.1, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.8, 0.5, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="RellenoBarra"]
+bg_color = Color(1, 0.8, 0.3, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+layer = 2
+script = ExtResource("1_hud")
+
+[node name="Marcador" type="HBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 36.0
+offset_top = 14.0
+offset_right = -36.0
+offset_bottom = 90.0
+grow_horizontal = 2
+theme_override_constants/separation = 24
+
+[node name="CajaPuntos" type="VBoxContainer" parent="Marcador"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Nombre" type="Label" parent="Marcador/CajaPuntos"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "JUGADOR"
+horizontal_alignment = 0
+
+[node name="Puntos" type="Label" parent="Marcador/CajaPuntos"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "000000"
+horizontal_alignment = 0
+
+[node name="CajaMonedas" type="VBoxContainer" parent="Marcador"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Nombre" type="Label" parent="Marcador/CajaMonedas"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "MONEDAS"
+horizontal_alignment = 0
+
+[node name="Monedas" type="Label" parent="Marcador/CajaMonedas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "× 00"
+horizontal_alignment = 0
+
+[node name="CajaLuz" type="VBoxContainer" parent="Marcador"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
+
+[node name="Nombre" type="Label" parent="Marcador/CajaLuz"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.6, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "LUZ"
+horizontal_alignment = 1
+
+[node name="Barra" type="ProgressBar" parent="Marcador/CajaLuz"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_styles/background = SubResource("FondoBarra")
+theme_override_styles/fill = SubResource("RellenoBarra")
+value = 100.0
+show_percentage = false
+
+[node name="CajaMundo" type="VBoxContainer" parent="Marcador"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Nombre" type="Label" parent="Marcador/CajaMundo"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "MUNDO"
+horizontal_alignment = 1
+
+[node name="Mundo" type="Label" parent="Marcador/CajaMundo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "1-1"
+horizontal_alignment = 1
+
+[node name="CajaVidas" type="VBoxContainer" parent="Marcador"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Nombre" type="Label" parent="Marcador/CajaVidas"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "VIDAS"
+horizontal_alignment = 1
+
+[node name="Vidas" type="Label" parent="Marcador/CajaVidas"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "♥ × 3"
+horizontal_alignment = 1
+
+[node name="CajaTiempo" type="VBoxContainer" parent="Marcador"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Nombre" type="Label" parent="Marcador/CajaTiempo"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "TIEMPO"
+horizontal_alignment = 2
+
+[node name="Tiempo" type="Label" parent="Marcador/CajaTiempo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "300"
+horizontal_alignment = 2
+
+[node name="Aviso" type="Label" parent="."]
+unique_name_in_owner = true
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 120.0
+offset_bottom = 170.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Panel" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Caja" type="PanelContainer" parent="Panel"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("FondoPanel")
+
+[node name="Contenido" type="VBoxContainer" parent="Panel/Caja"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Titulo" type="Label" parent="Panel/Caja/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+text = "TÍTULO"
+horizontal_alignment = 1
+
+[node name="Texto" type="Label" parent="Panel/Caja/Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Texto"
+horizontal_alignment = 1
+
+[node name="Boton" type="Button" parent="Panel/Caja/Contenido"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 24
+text = "JUGAR"
+
+[node name="Fundido" type="ColorRect" parent="."]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

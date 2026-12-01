@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hoguera.gd" id="1_hog"]
+[ext_resource type="Script" path="res://scripts/modelo_glb.gd" id="2_mod"]
+[ext_resource type="PackedScene" path="res://assets/modelos/personaje.glb" id="3_per"]
+[ext_resource type="Shader" path="res://materiales/fuego.gdshader" id="4_fue"]
+
+[sub_resource type="BoxShape3D" id="Caja"]
+size = Vector3(2, 6, 2)
+
+[sub_resource type="ShaderMaterial" id="MatFuego"]
+render_priority = 0
+shader = ExtResource("4_fue")
+shader_parameter/color_base = Color(1, 0.25, 0.03, 1)
+shader_parameter/color_punta = Color(1, 0.85, 0.35, 1)
+shader_parameter/intensidad = 1.4
+shader_parameter/y_min = -1.2
+shader_parameter/y_max = 3.3
+
+[sub_resource type="StandardMaterial3D" id="MatChispa"]
+shading_mode = 0
+blend_mode = 1
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Quad"]
+material = SubResource("MatChispa")
+size = Vector2(0.12, 0.12)
+
+[sub_resource type="Gradient" id="Rampa"]
+colors = PackedColorArray(1, 0.85, 0.3, 1, 1, 0.35, 0.05, 1, 0.6, 0.1, 0, 0)
+
+[node name="Hoguera" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_hog")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("Caja")
+
+[node name="Modelo" type="Node3D" parent="."]
+script = ExtResource("2_mod")
+escena = ExtResource("3_per")
+nodos = PackedStringArray("hoguera")
+centro = Vector3(-1.42, 1.56, -2.14)
+altura_origen = 3.45
+altura = 2.2
+quitar_pistas = PackedStringArray("mariposa", "Caminar/esqueleto/Skeleton3D")
+quitar_nodos = PackedStringArray("bola_fire")
+materiales = {
+"fire_1": SubResource("MatFuego"),
+"fire_2": SubResource("MatFuego")
+}
+
+[node name="Luz" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.8)
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 6.0
+omni_range = 10.0
+
+[node name="Chispas" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+emitting = false
+amount = 40
+lifetime = 1.6
+mesh = SubResource("Quad")
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 20.0
+gravity = Vector3(0, 1.2, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 2.0
+color_ramp = SubResource("Rampa")
+
+[node name="Crepitar" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+volume_db = -6.0
+max_distance = 18.0
+
+[node name="PuntoReaparicion" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.05, 0)

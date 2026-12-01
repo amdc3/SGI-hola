@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jugador.gd" id="1_jug"]
+[ext_resource type="Script" path="res://scripts/modelo_glb.gd" id="2_mod"]
+[ext_resource type="PackedScene" path="res://assets/modelos/personaje.glb" id="3_per"]
+
+[sub_resource type="CapsuleShape3D" id="Capsula"]
+radius = 0.35
+height = 1.4
+
+[node name="Jugador" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.2
+script = ExtResource("1_jug")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("Capsula")
+
+[node name="Pivote" type="Node3D" parent="."]
+
+[node name="Modelo" type="Node3D" parent="Pivote"]
+script = ExtResource("2_mod")
+escena = ExtResource("3_per")
+nodos = PackedStringArray("Caminar")
+centro = Vector3(9, 1.64, -20.25)
+altura_origen = 5.26
+altura = 1.6
+giro_y = 90.0
+quitar_pistas = PackedStringArray("mariposa")
+
+[node name="Luz" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.6)
+light_color = Color(1, 0.82, 0.55, 1)
+light_energy = 2.0
+omni_range = 8.0
+
+[node name="TiempoCoyote" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="BufferSalto" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true

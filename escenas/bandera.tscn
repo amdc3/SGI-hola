@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/bandera.gd" id="1_ban"]
+[ext_resource type="Script" path="res://scripts/modelo_glb.gd" id="2_mod"]
+[ext_resource type="PackedScene" path="res://assets/modelos/bandera.glb" id="3_glb"]
+[ext_resource type="Shader" path="res://materiales/bandera.gdshader" id="4_sha"]
+
+[sub_resource type="BoxShape3D" id="Caja"]
+size = Vector3(1.2, 10, 2)
+
+[sub_resource type="ShaderMaterial" id="MatTela"]
+render_priority = 0
+shader = ExtResource("4_sha")
+shader_parameter/usar_textura = false
+shader_parameter/color_tela = Color(0.92, 0.92, 0.95, 1)
+shader_parameter/amplitud = 0.025
+shader_parameter/velocidad = 4.0
+shader_parameter/longitud_onda = 7.0
+shader_parameter/intensidad_viento = 1.0
+
+[node name="Bandera" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ban")
+material_tela = SubResource("MatTela")
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+shape = SubResource("Caja")
+
+[node name="Modelo" type="Node3D" parent="."]
+script = ExtResource("2_mod")
+escena = ExtResource("3_glb")
+nodos = PackedStringArray("Mastil", "Tela")
+altura_origen = 1.2
+altura = 8.5
+sin_bucle = PackedStringArray("Subir")
+materiales = {
+"Tela_UA": SubResource("MatTela")
+}
+
+[node name="Foco" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 2, 1.5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 3.0
+omni_range = 6.0

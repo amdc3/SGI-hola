@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemigo.gd" id="1_ene"]
+[ext_resource type="Script" path="res://scripts/modelo_glb.gd" id="2_mod"]
+[ext_resource type="PackedScene" path="res://assets/modelos/Mapache.glb" id="3_glb"]
+
+[sub_resource type="CapsuleShape3D" id="Capsula"]
+radius = 0.4
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="CajaZona"]
+size = Vector3(1, 1.1, 1)
+
+[node name="Enemigo_mapache" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 5
+script = ExtResource("1_ene")
+velocidad = 3.0
+puntos = 200
+no_caer_bordes = true
+metros_por_ciclo = 8.8
+altura_ojos = 0.95
+anim_caminar = "metarig_acción"
+
+[node name="Colision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("Capsula")
+
+[node name="Pivote" type="Node3D" parent="."]
+
+[node name="Modelo" type="Node3D" parent="Pivote"]
+script = ExtResource("2_mod")
+escena = ExtResource("3_glb")
+nodos = PackedStringArray("Control_mapache")
+centro = Vector3(-32.6, -12.99, -8.98)
+altura_origen = 18.0
+altura = 1.25
+giro_y = 0.0
+quitar_pistas = PackedStringArray("Control_mapache")
+anular_avance_hueso = ""
+
+[node name="SensorBorde" type="RayCast3D" parent="Pivote"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.3, 0)
+target_position = Vector3(0, -0.8, 0)
+
+[node name="Zona" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape3D" parent="Zona"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("CajaZona")

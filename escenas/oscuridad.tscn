@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/oscuridad.gd" id="1_osc"]
+[ext_resource type="Shader" path="res://materiales/oscuridad.gdshader" id="2_sha"]
+
+[sub_resource type="ShaderMaterial" id="MatVelo"]
+shader = ExtResource("2_sha")
+shader_parameter/num_luces = 0
+shader_parameter/tam_vista = Vector2(1280, 720)
+shader_parameter/oscuridad = 0.94
+shader_parameter/color_noche = Color(0, 0.01, 0.035, 1)
+
+[node name="Oscuridad" type="CanvasLayer"]
+layer = 1
+script = ExtResource("1_osc")
+
+[node name="Velo" type="ColorRect" parent="."]
+material = SubResource("MatVelo")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Ojos" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/recarga_luz.gd" id="1_rec"]
+
+[sub_resource type="SphereShape3D" id="Esfera"]
+radius = 0.55
+
+[sub_resource type="StandardMaterial3D" id="MatLuz"]
+shading_mode = 0
+albedo_color = Color(0.85, 1, 0.45, 1)
+emission_enabled = true
+emission = Color(0.8, 1, 0.3, 1)
+emission_energy_multiplier = 4.0
+
+[sub_resource type="SphereMesh" id="Bola"]
+material = SubResource("MatLuz")
+radius = 0.09
+height = 0.18
+
+[sub_resource type="StandardMaterial3D" id="MatCuerpo"]
+albedo_color = Color(0.15, 0.12, 0.08, 1)
+
+[sub_resource type="CapsuleMesh" id="Abdomen"]
+material = SubResource("MatCuerpo")
+radius = 0.05
+height = 0.18
+
+[sub_resource type="StandardMaterial3D" id="MatAla"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.85, 0.9, 1, 0.45)
+
+[sub_resource type="QuadMesh" id="Ala"]
+material = SubResource("MatAla")
+size = Vector2(0.14, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="MatChispa"]
+shading_mode = 0
+blend_mode = 1
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="Chispa"]
+material = SubResource("MatChispa")
+size = Vector2(0.06, 0.06)
+
+[sub_resource type="Gradient" id="Rampa"]
+colors = PackedColorArray(0.9, 1, 0.5, 1, 0.6, 1, 0.3, 0)
+
+[sub_resource type="Animation" id="Aleteo"]
+resource_name = "aleteo"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cuerpo/AlaI:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.3, 0, 0.6), Vector3(0.3, 0, -0.4), Vector3(0.3, 0, 0.6)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cuerpo/AlaD:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.12),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.3, 0, 0.6), Vector3(-0.3, 0, -0.4), Vector3(-0.3, 0, 0.6)]
+}
+
+[sub_resource type="AnimationLibrary" id="Biblioteca"]
+_data = {
+&"aleteo": SubResource("Aleteo")
+}
+
+[node name="Luciernaga" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_rec")
+
+[node name="Forma" type="CollisionShape3D" parent="."]
+shape = SubResource("Esfera")
+
+[node name="Cuerpo" type="Node3D" parent="."]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0.02, 0.03, 0)
+mesh = SubResource("Abdomen")
+
+[node name="Luz" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+mesh = SubResource("Bola")
+
+[node name="AlaI" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.09, 0.04)
+mesh = SubResource("Ala")
+
+[node name="AlaD" type="MeshInstance3D" parent="Cuerpo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.09, -0.04)
+mesh = SubResource("Ala")
+
+[node name="Brillo" type="OmniLight3D" parent="."]
+light_color = Color(0.75, 1, 0.4, 1)
+light_energy = 1.5
+omni_range = 2.5
+
+[node name="Estela" type="CPUParticles3D" parent="."]
+amount = 12
+lifetime = 0.8
+mesh = SubResource("Chispa")
+local_coords = false
+gravity = Vector3(0, 0.3, 0)
+initial_velocity_max = 0.1
+color_ramp = SubResource("Rampa")
+
+[node name="Animacion" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("Biblioteca")
+}
+autoplay = &"aleteo"
