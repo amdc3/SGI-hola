@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://djh3ewsgj65qk"]
 
-[ext_resource type="Script" path="res://scripts/juego.gd" id="1_jue"]
-[ext_resource type="Script" path="res://scripts/nivel.gd" id="2_niv"]
-[ext_resource type="Script" path="res://scripts/camara.gd" id="3_cam"]
+[ext_resource type="Script" uid="uid://dcm6i72nw1k8n" path="res://scripts/juego.gd" id="1_jue"]
+[ext_resource type="Script" uid="uid://cjm3up5elu0ye" path="res://scripts/nivel.gd" id="2_niv"]
+[ext_resource type="Script" uid="uid://d2y6x002kts3" path="res://scripts/camara.gd" id="3_cam"]
 [ext_resource type="PackedScene" path="res://escenas/jugador.tscn" id="4_jug"]
 [ext_resource type="PackedScene" path="res://escenas/hud.tscn" id="5_hud"]
-[ext_resource type="Shader" path="res://materiales/bloque.gdshader" id="6_sha"]
-[ext_resource type="Texture2D" path="res://assets/modelos/personaje_Wood059_4K_Color.jpg" id="7_mad"]
-[ext_resource type="Texture2D" path="res://assets/modelos/personaje_cespe.jpg" id="8_ces"]
-[ext_resource type="Texture2D" path="res://assets/fondos/fondo_bosque.jpg" id="9_fon"]
+[ext_resource type="Shader" uid="uid://ddu6rci1ui4fy" path="res://materiales/bloque.gdshader" id="6_sha"]
+[ext_resource type="Texture2D" uid="uid://c3fxkau25107h" path="res://assets/modelos/personaje_Wood059_4K_Color.jpg" id="7_mad"]
+[ext_resource type="Texture2D" uid="uid://djpn03rhryaar" path="res://assets/modelos/personaje_cespe.jpg" id="8_ces"]
+[ext_resource type="Texture2D" uid="uid://f4vrght1kb75" path="res://assets/fondos/fondo_bosque.jpg" id="9_fon"]
 [ext_resource type="PackedScene" path="res://escenas/oscuridad.tscn" id="10_osc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="CieloMat"]
@@ -34,28 +34,18 @@ fog_enabled = true
 fog_light_color = Color(0.08, 0.1, 0.22, 1)
 fog_density = 0.006
 
-[sub_resource type="FastNoiseLite" id="Ruido"]
-frequency = 0.03
-
 [sub_resource type="Gradient" id="RampaTierra"]
 colors = PackedColorArray(0.2, 0.12, 0.07, 1, 0.42, 0.27, 0.15, 1)
+
+[sub_resource type="FastNoiseLite" id="Ruido"]
+frequency = 0.03
 
 [sub_resource type="NoiseTexture2D" id="TexturaTierra"]
 width = 256
 height = 256
-seamless = true
+noise = SubResource("Ruido")
 color_ramp = SubResource("RampaTierra")
-noise = SubResource("Ruido")
-
-[sub_resource type="Gradient" id="RampaBloque"]
-colors = PackedColorArray(0.32, 0.14, 0.08, 1, 0.58, 0.3, 0.16, 1)
-
-[sub_resource type="NoiseTexture2D" id="TexturaBloque"]
-width = 256
-height = 256
 seamless = true
-color_ramp = SubResource("RampaBloque")
-noise = SubResource("Ruido")
 
 [sub_resource type="ShaderMaterial" id="MatTierra"]
 render_priority = 0
@@ -65,6 +55,23 @@ shader_parameter/tinte = Color(1, 1, 1, 1)
 shader_parameter/escala_textura = 0.35
 shader_parameter/anchura_borde = 0.05
 shader_parameter/oscuridad_borde = 0.3
+
+[sub_resource type="StandardMaterial3D" id="MatCesped"]
+albedo_color = Color(0.6, 0.8, 0.55, 1)
+albedo_texture = ExtResource("8_ces")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="Gradient" id="RampaBloque"]
+colors = PackedColorArray(0.32, 0.14, 0.08, 1, 0.58, 0.3, 0.16, 1)
+
+[sub_resource type="NoiseTexture2D" id="TexturaBloque"]
+width = 256
+height = 256
+noise = SubResource("Ruido")
+color_ramp = SubResource("RampaBloque")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="MatBloque"]
 render_priority = 0
@@ -84,13 +91,6 @@ shader_parameter/escala_textura = 0.5
 shader_parameter/anchura_borde = 0.07
 shader_parameter/oscuridad_borde = 0.5
 
-[sub_resource type="StandardMaterial3D" id="MatCesped"]
-albedo_color = Color(0.6, 0.8, 0.55, 1)
-albedo_texture = ExtResource("8_ces")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-uv1_world_triplanar = true
-
 [sub_resource type="Gradient" id="RampaHojas"]
 colors = PackedColorArray(0.05, 0.22, 0.12, 1, 0.3, 0.55, 0.3, 1)
 
@@ -104,21 +104,21 @@ cull_mode = 2
 albedo_texture = SubResource("DegradadoHojas")
 roughness = 0.9
 
-[node name="Juego" type="Node3D"]
+[node name="Juego" type="Node3D" unique_id=1344856625]
 process_mode = 3
 script = ExtResource("1_jue")
 
-[node name="Entorno" type="WorldEnvironment" parent="."]
+[node name="Entorno" type="WorldEnvironment" parent="." unique_id=1789526063]
 environment = SubResource("Entorno")
 
-[node name="Luna" type="DirectionalLight3D" parent="."]
+[node name="Luna" type="DirectionalLight3D" parent="." unique_id=655348425]
 transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 20, 0)
 light_color = Color(0.7, 0.78, 1, 1)
 light_energy = 0.45
 shadow_enabled = true
 directional_shadow_max_distance = 60.0
 
-[node name="Nivel" type="Node3D" parent="."]
+[node name="Nivel" type="Node3D" parent="." unique_id=1623691478]
 process_mode = 1
 script = ExtResource("2_niv")
 jugador = NodePath("../Jugador")
@@ -130,19 +130,19 @@ material_madera = SubResource("MatMadera")
 textura_fondo = ExtResource("9_fon")
 material_hojas = SubResource("MatHojas")
 
-[node name="Jugador" parent="." instance=ExtResource("4_jug")]
+[node name="Jugador" parent="." unique_id=882901475 instance=ExtResource("4_jug")]
 process_mode = 1
 
-[node name="Camara" type="Camera3D" parent="."]
+[node name="Camara" type="Camera3D" parent="." unique_id=120274459]
 process_mode = 1
 fov = 45.0
 far = 200.0
 script = ExtResource("3_cam")
 objetivo = NodePath("../Jugador")
 
-[node name="RelojNivel" type="Timer" parent="."]
+[node name="RelojNivel" type="Timer" parent="." unique_id=341082139]
 process_mode = 1
 
-[node name="Oscuridad" parent="." instance=ExtResource("10_osc")]
+[node name="Oscuridad" parent="." unique_id=1624681152 instance=ExtResource("10_osc")]
 
-[node name="HUD" parent="." instance=ExtResource("5_hud")]
+[node name="HUD" parent="." unique_id=1187467434 instance=ExtResource("5_hud")]

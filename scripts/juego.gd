@@ -46,6 +46,7 @@ func _ready() -> void:
 	hud.pulsado_reiniciar.connect(reiniciar)
 	_actualizar_hud()
 	Sonido.ambiente("grillos")
+	Sonido.musica("res://assets/sonidos/musica_fondo.mp3")
 	if reinicio_rapido:
 		_empezar()
 	else:

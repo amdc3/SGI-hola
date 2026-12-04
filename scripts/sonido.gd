@@ -9,6 +9,8 @@ var _sonidos := {}
 var _reproductores: Array[AudioStreamPlayer] = []
 var _siguiente := 0
 var _ambiente: AudioStreamPlayer
+var _musica: AudioStreamPlayer
+
 
 
 func _ready() -> void:
@@ -31,6 +33,12 @@ func _ready() -> void:
 	_ambiente = AudioStreamPlayer.new()
 	_ambiente.volume_db = -14.0
 	add_child(_ambiente)
+	
+	_musica = AudioStreamPlayer.new()
+	_musica.volume_db = -18.0
+	add_child(_musica)
+
+
 
 
 ## Reproduce un efecto. `variacion` cambia un poco el tono para que no suene repetitivo.
@@ -54,3 +62,16 @@ func ambiente(nombre: String) -> void:
 ## Sonido que se repite en bucle (para un AudioStreamPlayer3D, como el fuego de las hogueras).
 func flujo(nombre: String) -> AudioStream:
 	return _sonidos.get(nombre)
+	
+	
+## Música de fondo en bucle. Si ya está sonando la misma pista, no la reinicia.
+func musica(ruta: String) -> void:
+	if not ResourceLoader.exists(ruta):
+		return
+	var pista: AudioStream = load(ruta)
+	if _musica.stream == pista and _musica.playing:
+		return
+	if pista is AudioStreamMP3:
+		(pista as AudioStreamMP3).loop = true
+	_musica.stream = pista
+	_musica.play()
